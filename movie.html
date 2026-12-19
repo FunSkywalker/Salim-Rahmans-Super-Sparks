@@ -232,7 +232,6 @@
             -webkit-overflow-scrolling: touch;
             scrollbar-width: none;
             align-items: stretch;
-            /* Center the row when it doesn't need to scroll; switches to left-aligned + scrollable once there are enough cards to genuinely overflow */
             justify-content: center;
         }
         .carousel-track:has(.movie-card:nth-child(7)) {
@@ -694,21 +693,20 @@
             }
         }
     </style>
-    <base target="_blank">
 </head>
 <body>
 
     <!-- ===== NAV BANNER ===== -->
     <nav class="nav-banner">
         <div class="nav-inner">
-            <a href="index.html" class="nav-logo">Salim's Rahman's Super Sparks</a>
+            <a href="index.html" target="_self" class="nav-logo">Salim's Rahman's Super Sparks</a>
             <div class="nav-links">
-                <a href="index.html" class="nav-link">Home</a>
-                <a href="aromory1.html" class="nav-link">Armory</a>
-                <a href="movie.html" class="nav-link active">Movies</a>
-                <a href="fireworks.html" class="nav-link">Fireworks</a>
-                <a href="SFX.html" class="nav-link">SFX</a>
-                <a href="contactus.html" class="nav-link">Contact Us</a>
+                <a href="index.html" target="_self" class="nav-link">Home</a>
+                <a href="aromory1.html" target="_self" class="nav-link">Armory</a>
+                <a href="movie.html" target="_self" class="nav-link active">Movies</a>
+                <a href="fireworks.html" target="_self" class="nav-link">Fireworks</a>
+                <a href="SFX.html" target="_self" class="nav-link">SFX</a>
+                <a href="contactus.html" target="_self" class="nav-link">Contact Us</a>
             </div>
         </div>
     </nav>
@@ -767,7 +765,7 @@
                             <div class="play-icon"></div>
                             <h3 class="movie-title">Thunderbolt</h3>
                             <p class="movie-meta">Action</p>
-                            <span class="movie-year">TBA</span>
+                            <span class="movie-year">2025</span>
                         </div>
                     </div>
                     <div class="movie-card" onclick="openModal('YTeqwRrNFpE', 'White Rajah')">
@@ -776,7 +774,16 @@
                             <div class="play-icon"></div>
                             <h3 class="movie-title">White Rajah</h3>
                             <p class="movie-meta">Historical Adventure</p>
-                            <span class="movie-year">TBA</span>
+                            <span class="movie-year">2017</span>
+                        </div>
+                    </div>
+                    <div class="movie-card" onclick="openModal('1ya87ENCRj0', 'Awarapan 2')">
+                        <img src="https://m.media-amazon.com/images/M/MV5BZDJiYmZhMGYtMDZlYi00YTY1LWI3NDktNzYxMTY4NzhkNTU5XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Awarapan 2" class="movie-poster" loading="lazy" />
+                        <div class="movie-overlay">
+                            <div class="play-icon"></div>
+                            <h3 class="movie-title">Awarapan 2</h3>
+                            <p class="movie-meta">Bollywood Action / Thriller</p>
+                            <span class="movie-year">2026</span>
                         </div>
                     </div>
                 </div>
@@ -818,7 +825,7 @@
                             <div class="play-icon"></div>
                             <h3 class="movie-title">The Bachelor Japan</h3>
                             <p class="movie-meta">Reality TV</p>
-                            <span class="movie-year">Multiple Seasons</span>
+                            <span class="movie-year">Seasons 2</span>
                         </div>
                     </div>
                     <div class="movie-card" onclick="openModal('7dTnRGUJsDE', 'The Mole')">
@@ -869,7 +876,7 @@
                             <div class="play-icon"></div>
                             <h3 class="movie-title">Chelot</h3>
                             <p class="movie-meta">Local Action</p>
-                            <span class="movie-year">2025</span>
+                            <span class="movie-year">2026</span>
                         </div>
                     </div>
                 </div>
@@ -1281,12 +1288,10 @@
             const cards = track.querySelectorAll('.movie-card');
             if (cards.length === 0) return;
 
-            // Get the first card's full width including gap
             const cardStyle = getComputedStyle(cards[0]);
             const cardWidth = cards[0].offsetWidth;
             const gap = parseInt(getComputedStyle(track).gap) || 24;
 
-            // How many cards fit in viewport? We'll scroll by 4 cards worth.
             const scrollAmount = (cardWidth + gap) * 4;
 
             const currentScroll = track.scrollLeft;
@@ -1297,7 +1302,6 @@
 
             track.scrollTo({ left: targetScroll, behavior: 'smooth' });
 
-            // Update button states after scroll
             setTimeout(() => updateCarouselButtons(trackId), 100);
         }
 
@@ -1316,7 +1320,6 @@
             if (nextBtn) nextBtn.classList.toggle('disabled', atEnd);
         }
 
-        // Listen for scroll events on all tracks to update button states
         document.querySelectorAll('.carousel-track').forEach(track => {
             track.addEventListener('scroll', () => {
                 const wrapper = track.closest('.carousel-wrapper');
@@ -1331,7 +1334,6 @@
                 if (nextBtn) nextBtn.classList.toggle('disabled', atEnd);
             });
 
-            // Initial state
             setTimeout(() => {
                 const wrapper = track.closest('.carousel-wrapper');
                 if (!wrapper) return;
@@ -1342,7 +1344,6 @@
             }, 50);
         });
 
-        // Handle resize to update button states
         let resizeTimer;
         window.addEventListener('resize', () => {
             clearTimeout(resizeTimer);
