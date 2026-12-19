@@ -214,16 +214,6 @@
             z-index: 2;
             text-shadow: 0 0 15px rgba(255,102,0,0.3);
         }
-        .email-hero .email-hint {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.65rem;
-            letter-spacing: 0.2em;
-            color: #555;
-            text-transform: uppercase;
-            margin-top: 18px;
-            position: relative;
-            z-index: 2;
-        }
 
         /* ===== SMALL CONTACT CARDS ===== */
         .contact-grid {
@@ -352,6 +342,192 @@
         }
         .contact-card.expanded .tap-hint { opacity: 0; }
 
+        /* ===== OFFICE / BUSINESS ADDRESS ===== */
+        .office-card {
+            max-width: 1100px;
+            margin: 0 auto 80px;
+            position: relative;
+            background: linear-gradient(180deg, #0d0d0d, #050505);
+            border: 1px solid #2a2a2a;
+            border-radius: 20px;
+            padding: 56px 40px;
+            text-align: center;
+            overflow: hidden;
+            transition: transform 0.45s cubic-bezier(.2,.9,.3,1.3), box-shadow 0.45s ease, border-color 0.4s ease;
+        }
+        .office-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(255,102,0,0.14), transparent 70%);
+            pointer-events: none;
+        }
+        .office-card:hover {
+            transform: translateY(-4px);
+            border-color: #ff6600;
+            box-shadow: 0 18px 55px rgba(255, 102, 0, 0.28);
+        }
+        .office-card .contact-icon {
+            width: 76px;
+            height: 76px;
+            margin: 0 auto 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 102, 0, 0.1);
+            border: 1px solid rgba(255, 102, 0, 0.35);
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 2;
+        }
+        .office-card .contact-icon svg { width: 32px; height: 32px; fill: #ffaa33; }
+        .office-card .contact-platform {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: #ff6600;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 2;
+        }
+        .office-lines {
+            position: relative;
+            z-index: 2;
+            font-size: clamp(1.05rem, 2.6vw, 1.35rem);
+            font-weight: 500;
+            line-height: 1.8;
+            color: #eee;
+        }
+        .office-lines .office-name {
+            font-weight: 700;
+            color: #fff;
+            font-size: clamp(1.15rem, 3vw, 1.55rem);
+            margin-bottom: 6px;
+            letter-spacing: 0.02em;
+            text-shadow: 0 0 18px rgba(255,102,0,0.35);
+        }
+        .office-chips {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: center;
+            margin-top: 28px;
+        }
+        .office-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #ffaa33;
+            background: rgba(255,102,0,0.08);
+            border: 1px solid rgba(255,102,0,0.3);
+            padding: 12px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        a.office-chip:hover {
+            background: rgba(255,102,0,0.18);
+            box-shadow: 0 0 28px rgba(255,102,0,0.4);
+            transform: translateY(-3px);
+        }
+        .office-chip .chip-label { color: #888; letter-spacing: 0.12em; }
+
+        /* ===== GOOGLE MAP ===== */
+        .office-map {
+            position: relative;
+            z-index: 2;
+            margin-top: 34px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #2a2a2a;
+            height: 320px;
+            background: #0a0a0a;
+        }
+        .office-map iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+        .maps-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            z-index: 2;
+            margin-top: 20px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.68rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #ffaa33;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255,102,0,0.35);
+            padding-bottom: 3px;
+            transition: all 0.3s ease;
+        }
+        .maps-link:hover {
+            color: #ff6600;
+            letter-spacing: 0.24em;
+            border-color: #ff6600;
+        }
+
+        /* ===== COPY EMAIL BUTTON ===== */
+        .copy-email-btn {
+            position: relative;
+            z-index: 2;
+            margin-top: 24px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #000;
+            background: linear-gradient(90deg, #ff6600, #ffaa33);
+            border: 0;
+            padding: 13px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 102, 0, 0.4);
+            transition: all 0.3s ease;
+        }
+        .copy-email-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 32px rgba(255, 102, 0, 0.7);
+            letter-spacing: 0.3em;
+        }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed;
+            bottom: 32px;
+            left: 50%;
+            transform: translate(-50%, 22px);
+            background: linear-gradient(90deg, #ff6600, #ffaa33);
+            color: #000;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            font-weight: 700;
+            padding: 14px 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(255,102,0,0.5);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+            z-index: 5000;
+        }
+        .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
         /* ===== FLOATING WHATSAPP BUTTON ===== */
         .fab-whatsapp {
             position: fixed;
@@ -383,27 +559,29 @@
             .nav-inner { height: auto; padding: 12px 0; flex-direction: column; gap: 10px; }
             #hero { margin-top: 100px; }
             .email-hero { padding: 40px 24px; }
+            .office-card { padding: 40px 24px; }
+            .office-map { height: 260px; }
         }
         @media (max-width: 500px) {
             .nav-links { gap: 4px; }
             .nav-link { padding: 6px 10px; font-size: 0.6rem; }
+            .office-chip { font-size: 0.62rem; padding: 10px 16px; }
         }
     </style>
-<base target="_blank">
 </head>
 <body>
 
     <!-- ===== NAV BANNER ===== -->
-     <nav class="nav-banner">
+    <nav class="nav-banner">
         <div class="nav-inner">
-            <a href="index.html" class="nav-logo">Salim's Rahman's Super Sparks</a>
+            <a href="index.html" target="_self" class="nav-logo">Salim's Rahman's Super Sparks</a>
             <div class="nav-links">
-                <a href="index.html" class="nav-link">Home</a>
-                <a href="aromory1.html" class="nav-link">Armory</a>
-                <a href="movie.html" class="nav-link">Movies</a>
-                <a href="fireworks.html" class="nav-link">Fireworks</a>
-                <a href="SFX.html" class="nav-link">SFX</a>
-                <a href="contactus.html" class="nav-link active">Contact Us</a>
+                <a href="index.html" target="_self" class="nav-link">Home</a>
+                <a href="aromory1.html" target="_self" class="nav-link">Armory</a>
+                <a href="movie.html" target="_self" class="nav-link">Movies</a>
+                <a href="fireworks.html" target="_self" class="nav-link">Fireworks</a>
+                <a href="SFX.html" target="_self" class="nav-link">SFX</a>
+                <a href="contactus.html" target="_self" class="nav-link active">Contact Us</a>
             </div>
         </div>
     </nav>
@@ -427,14 +605,14 @@
         </div>
 
         <!-- BIG EMAIL CARD -->
-        <a href="mailto:supersparkssfxproduction@gmail.com" class="email-hero">
+        <div class="email-hero" onclick="copyEmail()">
             <div class="contact-icon">
                 <svg viewBox="0 0 24 24"><path d="M2 4h20v16H2V4zm2 2v.01L12 12l8-5.99V6H4zm16 12V8.24l-8 6-8-6V18h16z"/></svg>
             </div>
             <div class="contact-platform">Email</div>
             <div class="contact-handle">supersparkssfxproduction@gmail.com</div>
-            <div class="email-hint">Click to send an email</div>
-        </a>
+            <button type="button" class="copy-email-btn" onclick="event.stopPropagation(); copyEmail()">Copy email</button>
+        </div>
 
         <!-- SMALL CONTACT CARDS -->
         <div class="contact-grid" id="contactGrid">
@@ -478,12 +656,43 @@
             </div>
         </div>
 
-        <!-- Floating WhatsApp button (site-wide quick contact) -->
-    <a href="https://wa.me/60148024939" target="_blank" rel="noopener" class="fab-whatsapp" aria-label="Chat on WhatsApp">
-        <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.4-1.7c1.7.9 3.6 1.4 5.6 1.4 6.6 0 11.9-5.3 11.9-11.9C23.9 5.3 18.6 0 12 0zm0 21.7c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.7 9.7 0 0 1-1.5-5.2C2.1 6.5 6.5 2.1 12 2.1S21.9 6.5 21.9 12 17.5 21.7 12 21.7zm5.4-7.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.1 3.2 5.1 4.4.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4z"/></svg>
-    </a>
+        <!-- OFFICE / BUSINESS ADDRESS -->
+        <div class="office-card">
+            <div class="contact-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5z"/></svg>
+            </div>
+            <div class="contact-platform">Office / Business Address</div>
+            <div class="office-lines">
+                <p class="office-name">Super Sparks Special Effects (M) Sdn. Bhd.</p>
+                <p>Level 7, Menara Arina Uniti,<br>Jalan Raja Muda Abdul Aziz,<br>50300 Kuala Lumpur.</p>
+            </div>
+            <div class="office-chips">
+                <a class="office-chip" href="tel:+60327741878"><span class="chip-label">No Tel:</span> 03-2774 1878</a>
+                <span class="office-chip"><span class="chip-label">No Fax:</span> 03-2779 6200</span>
+            </div>
 
-<!-- ===== FOOTER ===== -->
+            <!-- Google Maps location -->
+            <div class="office-map">
+                <iframe
+                    src="https://maps.google.com/maps?q=Menara%20Arina%20Uniti%2C%20Jalan%20Raja%20Muda%20Abdul%20Aziz%2C%2050300%20Kuala%20Lumpur&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Super Sparks office location on Google Maps"
+                    allowfullscreen></iframe>
+            </div>
+            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Menara+Arina+Uniti,+Jalan+Raja+Muda+Abdul+Aziz,+50300+Kuala+Lumpur" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+        </div>
+
+        <!-- Floating WhatsApp button -->
+        <a href="https://wa.me/60148024939" target="_blank" rel="noopener" class="fab-whatsapp" aria-label="Chat on WhatsApp">
+            <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.4-1.7c1.7.9 3.6 1.4 5.6 1.4 6.6 0 11.9-5.3 11.9-11.9C23.9 5.3 18.6 0 12 0zm0 21.7c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.7 9.7 0 0 1-1.5-5.2C2.1 6.5 6.5 2.1 12 2.1S21.9 6.5 21.9 12 17.5 21.7 12 21.7zm5.4-7.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.1 3.2 5.1 4.4.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4z"/></svg>
+        </a>
+
+        <!-- Toast -->
+        <div class="toast" id="toast">Email copied to clipboard</div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
     <footer>
         <p>© 2026 SUPER SPARKS SPECIAL EFFECTS (M) SDN BHD. ALL RIGHTS RESERVED.</p>
     </footer>
@@ -505,13 +714,12 @@
             }
         });
 
-        // ===== COPY ADDRESS =====
-        function copyAddress() {
-            const text = "Super Sparks Special Effects (M) Sdn. Bhd. (618831-W)\nNo. 16-2, Jalan 3/42A, Taman Sejahtera\nOff Jalan Kuching, 51200 Kuala Lumpur";
-            navigator.clipboard.writeText(text).then(() => {
+        // ===== COPY EMAIL =====
+        function copyEmail() {
+            navigator.clipboard.writeText("supersparkssfxproduction@gmail.com").then(() => {
                 const toast = document.getElementById('toast');
                 toast.classList.add('show');
-                setTimeout(() => toast.classList.remove('show'), 2000);
+                setTimeout(() => toast.classList.remove('show'), 2200);
             });
         }
 
@@ -524,8 +732,9 @@
         let stars = [];
 
         function resize() {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
+            const rect = canvas.getBoundingClientRect();
+            width = canvas.width = rect.width;
+            height = canvas.height = rect.height;
         }
         resize();
         window.addEventListener('resize', resize);
@@ -614,7 +823,7 @@
                 ctx.arc(this.x, this.y, this.size * 0.5, 0, Math.PI * 2);
                 ctx.fillStyle = `hsla(${this.hue + 20}, 100%, 90%, ${this.life})`;
                 ctx.fill();
-                ctx.restore()
+                ctx.restore();
             }
         }
 
@@ -627,7 +836,8 @@
         setInterval(() => { if (fireworks.length < 4) createFirework(); }, 900);
 
         canvas.addEventListener('click', (e) => {
-            const fw = new Firework(e.clientX, height, e.clientY);
+            const rect = canvas.getBoundingClientRect();
+            const fw = new Firework(e.clientX - rect.left, height, e.clientY - rect.top);
             fw.speed = 15; fw.vy = -15; fw.vx = 0;
             fireworks.push(fw);
         });
@@ -651,6 +861,6 @@
 
         setTimeout(() => { for (let i = 0; i < 2; i++) setTimeout(createFirework, i * 300); }, 400);
 
-        </script>
+    </script>
 </body>
 </html>
